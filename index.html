@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rania Asim | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --emerald-dark: #064e3b; 
+            --emerald-light: #0f766e;  
+            --pure-white: #ffffff;        
+            --charcoal: #1f2937;       
+            --slate-gray: #4b5563;      
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--pure-white);
+            color: var(--charcoal);
+            overflow-x: hidden;
+        }
+
+        .wrapper {
+            max-width: 1100px; 
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            padding: 40px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--charcoal);
+            letter-spacing: -0.5px;
+        }
+
+        .navigation-menu {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .navigation-menu a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .navigation-menu a:hover {
+            color: var(--emerald-light);
+        }
+
+        .intro-display {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            justify-content: center;
+            min-height: calc(80vh - 100px);
+            padding: 60px 0 100px 0;
+        }
+
+        .intro-text-box {
+            max-width: 720px;
+        }
+
+        .subtitle-tag {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--emerald-light);
+            margin-bottom: 24px;
+        }
+
+        .intro-text-box h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            line-height: 1.15;
+            margin-bottom: 28px;
+            color: #111827;
+        }
+
+        .intro-text-box p {
+            color: var(--slate-gray);
+            font-size: 1.15rem;
+            margin-bottom: 44px;
+            line-height: 1.75;
+        }
+
+        .action-triggers {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .custom-btn {
+            padding: 14px 36px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-primary {
+            background-color: var(--emerald-dark);
+            color: #ffffff;
+            border: 2px solid var(--emerald-dark);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--emerald-light);
+            border-color: var(--emerald-light);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--charcoal);
+            border: 2px solid #e5e7eb;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--charcoal);
+            color: #ffffff;
+            border-color: var(--charcoal);
+        }
+
+        .work-showcase {
+            padding: 100px 0;
+            background-color: #f9fafb;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .header-block {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header-block h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            display: inline-block;
+        }
+
+        .header-block h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: var(--emerald-dark);
+            margin: 8px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .project-grid-card {
+            display: grid;
+            grid-template-columns: 1.1fr 1.2fr; 
+            background: #ffffff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .project-grid-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-info-panel {
+            padding: 50px;
+        }
+
+        .project-info-panel .status-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--emerald-light);
+            background: rgba(15, 118, 110, 0.08);
+            padding: 6px 14px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .project-info-panel h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .project-info-panel p {
+            color: var(--slate-gray);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .stack-list {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .stack-list span {
+            font-size: 0.8rem;
+            font-weight: 600;
+            background-color: #f3f4f6;
+            color: var(--charcoal);
+            padding: 6px 16px;
+            border-radius: 6px;
+        }
+
+        .image-wrapper-box {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #ffffff;
+            padding: 20px; 
+        }
+
+        .image-wrapper-box img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 12px; 
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); 
+            display: block;
+        }
+
+        .user-outreach {
+            padding: 100px 0 140px 0;
+            background-color: #ffffff;
+        }
+
+        .outreach-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .input-block {
+            margin-bottom: 25px;
+        }
+
+        .input-block label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--slate-gray);
+        }
+
+        .input-block input,
+        .input-block textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            background-color: #f9fafb;
+            outline: none;
+            font-size: 0.95rem;
+        }
+
+        .input-block input:focus,
+        .input-block textarea:focus {
+            border-color: var(--emerald-dark);
+            background-color: #ffffff;
+        }
+
+        .input-block textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        .submit-trigger {
+            background-color: var(--emerald-dark);
+            color: #ffffff;
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            float: right;
+            transition: background-color 0.3s;
+        }
+
+        .submit-trigger:hover {
+            background-color: var(--emerald-light);
+        }
+
+        footer {
+            background-color: var(--emerald-dark);
+            padding: 60px 0 40px 0;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .social-navigation {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+
+        .social-navigation a {
+            color: #ffffff;
+            font-size: 1.4rem;
+            transition: opacity 0.3s;
+        }
+
+        .social-navigation a:hover {
+            opacity: 0.7;
+        }
+
+        footer p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 900px) {
+            .project-grid-card {
+                grid-template-columns: 1fr; 
+            }
+            .image-wrapper-box {
+                padding: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .intro-text-box h1 {
+                font-size: 2.8rem;
+            }
+            .intro-text-box p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <header>
+            <div class="brand-logo">RaniaAsim</div>
+            <ul class="navigation-menu">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </header>
+
+        <section class="intro-display" id="about">
+            <div class="intro-text-box" data-aos="fade-up" data-aos-duration="1000">
+                <div class="subtitle-tag">Full Stack Developer</div>
+                <h1>Hello, my name is Rania Asim</h1>
+                <p>I am a Full-Stack Web Developer dedicated to building clean, responsive applications with robust backend systems. I bridge the gap between design and development by turning creative concepts into functional, high-performing websites.</p>
+                <div class="action-triggers">
+                    <a href="#projects" class="custom-btn btn-primary">View Projects</a>
+                    <a href="https://www.linkedin.com/in/rania-sheikh-37b85935a" target="_blank" class="custom-btn btn-secondary">LinkedIn</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section class="work-showcase" id="projects">
+        <div class="wrapper">
+            <div class="header-block" data-aos="fade-up" data-aos-duration="1000">
+                <h2>Featured Project</h2>
+            </div>
+
+            <div class="project-grid-card" data-aos="fade-up" data-aos-duration="1000">
+                <div class="project-info-panel">
+                    <div class="status-badge">Featured Case Study</div>
+                    <h3>University Event Management System</h3>
+                    <p>Developed Campus Connect, a full-stack web application featuring QR-code attendance tracking, seamless student registration, and a centralized admin dashboard. The platform optimizes campus event operations by replacing manual coordination with an automated, secure database system.</p>
+                    
+                    <div class="stack-list">
+                        <span>PHP</span>
+                        <span>MySQL</span>
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                    </div>
+                    
+                    <a href="#contact" class="custom-btn btn-secondary">Inquire About This Solution</a>
+                </div>
+                
+                <div class="image-wrapper-box">
+                    <img src="Capture.PNG" alt="Campus Connect University Event Management Dashboard Screenshot">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="user-outreach" id="contact">
+        <div class="wrapper">
+            <div class="header-block" data-aos="fade-up" data-aos-duration="1000">
+                <h2>Contact Me</h2>
+            </div>
+
+            <form class="outreach-form" data-aos="zoom-in" data-aos-duration="1000">
+                <div class="input-block">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="input-block">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="input-block">
+                    <label for="message">Message</label>
+                    <textarea id="message" required></textarea>
+                </div>
+                <button type="submit" class="submit-trigger">Send Message</button>
+                <div style="clear: both;"></div>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-navigation">
+           
+            <a href="https://www.linkedin.com/in/rania-sheikh-37b85935a" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://github.com/itsraniasheikh5" target="_blank"><i class="fa-brands fa-github"></i></a>
+        </div>
+        <p>&copy; Rania Asim 2026. All rights reserved.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true
+        });
+    </script>
+</body>
+</html>
